@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#092a38" />
+  <title>Sunset Circuit — Kart Free-for-All</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="Sunset Circuit game world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">SC</span><span>SUNSET <b>CIRCUIT</b></span></div>
+      <div class="top-center"><span class="live-dot"></span> FREE ROAM <i>•</i> 8 RACERS</div>
+      <button class="icon-button" id="sound-toggle" aria-label="Toggle sound">♫ <span>SOUND</span></button>
+    </header>
+    <section class="hud" id="hud" aria-live="polite">
+      <div class="race-card glass">
+        <div class="eyebrow"><span class="live-dot"></span> LAST KART STANDING</div>
+        <div class="rank-row"><strong id="alive-count">08</strong><span>RACERS<br>REMAINING</span><b class="rank-divider"></b><strong id="place">01<small>/08</small></strong></div>
+        <div class="race-progress"><span id="progress"></span></div>
+        <div class="race-foot"><span id="status-text">THE ISLAND IS YOURS</span><span id="race-clock">00:00</span></div>
+      </div>
+      <div class="map-card glass"><div class="map-label">ISLAND MAP <span>● LIVE</span></div><canvas id="minimap" width="190" height="140"></canvas><div class="map-legend"><i></i> YOU <i class="rival-dot"></i> RIVALS</div></div>
+      <div class="speed-card glass"><div class="speed-label">SPEED <span>KM/H</span></div><div class="speed-value"><strong id="speed">000</strong><span>km/h</span></div><div class="speed-track"><span id="speed-fill"></span></div><div class="speed-gear"><span>DRIVE</span><b id="gear">1</b></div></div>
+      <div class="item-card glass"><div class="item-label">YOUR ITEM <span>SPACE</span></div><div class="item-content"><div class="item-orb" id="item-orb"><span id="item-icon">?</span></div><div><strong id="item-name">FIND A CRATE</strong><small id="item-desc">Drive through a floating box</small></div></div><div class="item-underline"></div></div>
+      <div class="toast" id="toast"></div>
+    </section>
+    <div class="touch-controls" id="touch-controls" aria-label="Touch driving controls">
+      <div class="steer-pad"><button data-control="left" aria-label="Steer left">‹</button><button data-control="right" aria-label="Steer right">›</button></div>
+      <div class="pedal-pad"><button data-control="item" class="touch-item" aria-label="Use item">?</button><button data-control="brake" aria-label="Brake">BRAKE</button><button data-control="gas" class="touch-gas" aria-label="Accelerate">GO</button></div>
+    </div>
+    <div class="overlay" id="start-screen">
+      <div class="start-panel">
+        <div class="season-tag"><span>✦</span> SEASON 01 &nbsp;·&nbsp; COASTAL CHAOS</div>
+        <div class="hero-title">OWN THE<br><span>OPEN ROAD.</span></div>
+        <p class="intro">No laps. No limits. Just you, seven rivals, and an island full of trouble.</p>
+        <div class="kart-picker"><div class="picker-heading">PICK YOUR RIDE <span>01 — 04</span></div><div class="kart-options">
+          <button class="kart-option selected" data-kart="coral"><span class="kart-swatch coral"></span><span><b>THE REBEL</b><small>Quick off the line</small></span><i>✓</i></button>
+          <button class="kart-option" data-kart="mint"><span class="kart-swatch mint"></span><span><b>GREEN MACHINE</b><small>Grips like a dream</small></span><i>✓</i></button>
+          <button class="kart-option" data-kart="gold"><span class="kart-swatch gold"></span><span><b>GOLD RUSH</b><small>All-out top speed</small></span><i>✓</i></button>
+          <button class="kart-option" data-kart="violet"><span class="kart-swatch violet"></span><span><b>NIGHT SHIFT</b><small>Balanced & bold</small></span><i>✓</i></button>
+        </div></div>
+        <button class="start-button" id="start-button"><span>DROP IN</span><b>→</b></button>
+        <div class="controls-hint"><span>⌨ WASD / ARROWS <i>DRIVE</i></span><span>⇧ SHIFT <i>DRIFT</i></span><span>SPACE <i>USE ITEM</i></span></div>
+        <div class="mobile-hint">TOUCH CONTROLS AVAILABLE IN-GAME</div>
+      </div>
+      <div class="hero-side"><div class="sun-disc"></div><div class="side-stats"><div><b>08</b><span>RACERS</span></div><div><b>∞</b><span>ISLAND</span></div><div><b>01</b><span>RULE</span></div></div><div class="side-caption">SUNSET BAY<br><span>27° 58' N &nbsp; 82° 27' W</span></div></div>
+    </div>
+    <div class="overlay hidden" id="end-screen"><div class="end-panel"><div class="season-tag">SUNSET CIRCUIT · FREE ROAM</div><div class="hero-title" id="end-title">NICE<br><span>DRIVING.</span></div><p class="intro" id="end-copy">The island's still out there. Run it back?</p><div class="result-stats"><div><b id="final-time">00:00</b><span>TIME SURVIVED</span></div><div><b id="final-kos">00</b><span>RIVALS WRECKED</span></div></div><button class="start-button" id="restart-button"><span>RUN IT BACK</span><b>↻</b></button></div></div>
+    <div class="pause-chip" id="pause-chip">PAUSED <span>PRESS P TO RESUME</span></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
